@@ -1,24 +1,17 @@
 ---
 import LinkButton from "@/components/LinkButton.astro";
 import { tplStr, useTranslations } from "@/i18n";
+import { loadSocialIcon, platformLabel } from "@/utils/socialIcons";
 import config from "@/config";
 
 const { shareLinks } = config;
 const t = useTranslations(Astro.currentLocale);
 
-const icons = import.meta.glob<{
-  default: (_props: Record<string, unknown>) => unknown;
-}>("/src/assets/icons/socials/*.svg");
-
 const pageUrl = Astro.url;
-
-const platformLabel = (name: string) =>
-  name.charAt(0).toUpperCase() + name.slice(1);
 
 const items = await Promise.all(
   shareLinks.map(async ({ name, url, linkTitle }) => {
-    const mod = await icons[`/src/assets/icons/socials/${name}.svg`]?.();
-    const Icon = mod?.default;
+    const Icon = await loadSocialIcon(name);
     const title =
       linkTitle ??
       (name === "mail"

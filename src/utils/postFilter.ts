@@ -1,12 +1,5 @@
 import type { CollectionEntry } from "astro:content";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import timezone from "dayjs/plugin/timezone";
-import config from "@/config";
-import { resolveTimezone } from "./resolveTimezone";
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
+import { postDay } from "./postDate";
 
 /**
  * Determines whether a post is eligible to be listed/rendered.
@@ -24,9 +17,8 @@ export function postFilter({ data }: CollectionEntry<"posts">) {
   if (data.draft) return false;
   if (import.meta.env.DEV) return true;
 
-  const tz = resolveTimezone(data.timezone ?? config.site.timezone);
-  const publishDay = dayjs(data.pubDatetime).tz(tz).startOf("day");
-  const buildDay = dayjs().tz(tz).startOf("day");
+  const publishDay = postDay(data.pubDatetime, data.timezone).startOf("day");
+  const buildDay = postDay(new Date(), data.timezone).startOf("day");
 
   return !publishDay.isAfter(buildDay);
 }

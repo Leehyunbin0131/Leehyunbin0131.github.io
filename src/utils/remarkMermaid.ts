@@ -1,4 +1,21 @@
+import type { RemarkPlugin } from "@astrojs/markdown-remark";
+import type { Data, Node } from "mdast";
 import { visit } from "unist-util-visit";
+
+/** A ```mermaid block, rendered by remark-rehype as `data.hName`. */
+interface Mermaid extends Node {
+  type: "mermaid";
+  data: Data;
+}
+
+declare module "mdast" {
+  interface BlockContentMap {
+    mermaid: Mermaid;
+  }
+  interface RootContentMap {
+    mermaid: Mermaid;
+  }
+}
 
 /**
  * Remark plugin that turns ```mermaid fenced code blocks into
@@ -9,7 +26,7 @@ import { visit } from "unist-util-visit";
  * The block is no longer a `code` node, so Shiki leaves it alone, and the
  * diagram is rendered in the browser by `src/components/MermaidRenderer.astro`.
  */
-export const remarkMermaid = () => tree => {
+export const remarkMermaid: RemarkPlugin = () => tree => {
   visit(tree, "code", (node, index, parent) => {
     if (node.lang !== "mermaid" || !parent || index === undefined) return;
     parent.children[index] = {

@@ -1,3 +1,4 @@
+import config from "@/config";
 import type { UIStrings } from "./types";
 
 export { tplStr } from "./format";
@@ -12,17 +13,10 @@ for (const [path, mod] of Object.entries(modules)) {
   translations[locale] = mod.default;
 }
 
-type ResolvedStrings = { [K in keyof UIStrings]: Required<UIStrings[K]> };
-
 /**
- * Returns UI strings for the given locale, falling back to English. Labels that
- * are optional until v8 fall back one by one.
+ * Returns UI strings for the given locale (the site language by default),
+ * falling back to English for a locale without a file in ./lang.
  */
-export function useTranslations(locale: string = "en"): ResolvedStrings {
-  const t = translations[locale] ?? translations["en"];
-  return {
-    ...t,
-    post: { tableOfContents: "Table of contents", ...t.post },
-    a11y: { skipTableOfContents: "Skip table of contents", ...t.a11y },
-  };
+export function useTranslations(locale: string = config.site.lang): UIStrings {
+  return translations[locale] ?? translations["en"];
 }
