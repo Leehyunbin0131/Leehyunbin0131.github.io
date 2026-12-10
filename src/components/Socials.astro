@@ -1,22 +1,18 @@
 ---
 import config from "@/config";
+import { loadSocialIcon, platformLabel } from "@/utils/socialIcons";
 import LinkButton from "./LinkButton.astro";
 
 const { site, socials } = config;
 
-const icons = import.meta.glob<{
-  default: (_props: Record<string, unknown>) => unknown;
-}>("/src/assets/icons/socials/*.svg");
-
 const items = await Promise.all(
   socials.map(async ({ name, url, linkTitle }) => {
-    const mod = await icons[`/src/assets/icons/socials/${name}.svg`]?.();
-    const Icon = mod?.default;
+    const Icon = await loadSocialIcon(name);
     const title =
       linkTitle ??
       (url.startsWith("mailto:") || name === "mail"
         ? `Send an email to ${site.title}`
-        : `${site.title} on ${name.charAt(0).toUpperCase() + name.slice(1)}`);
+        : `${site.title} on ${platformLabel(name)}`);
     return { url, title, Icon };
   })
 );

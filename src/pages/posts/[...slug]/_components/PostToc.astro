@@ -223,11 +223,6 @@ const items = buildTocTree(headings);
     border-block-start: 1px dashed var(--color-border);
   }
 
-  /* The layout TOC replaces an author-written one (deprecated, see rehypeInlineToc). */
-  .post-body:has(.toc-side) .toc-inline {
-    display: none;
-  }
-
   /* ---- beside the centred column (>= 80rem) ---- */
   @media (min-width: 80rem) {
     .toc-side {

@@ -10,12 +10,10 @@ export default {
     search: "검색",
   },
   post: {
-    publishedAt: "작성일",
     updatedAt: "수정일",
     sharePostIntro: "이 글 공유하기",
     sharePostOn: "{{platform}}에 이 글 공유하기",
     sharePostViaEmail: "이메일로 이 글 공유하기",
-    tagLabel: "태그",
     backToTop: "맨 위로",
     tableOfContents: "목차",
     goBack: "뒤로 가기",
@@ -29,14 +27,9 @@ export default {
     page: "페이지",
   },
   home: {
-    socialLinks: "소셜 링크",
     featured: "추천 글",
     recentPosts: "최근 글",
     allPosts: "모든 글 보기",
-  },
-  footer: {
-    copyright: "Copyright",
-    allRightsReserved: "All rights reserved.",
   },
   pages: {
     tagTitle: "태그",
@@ -60,8 +53,6 @@ export default {
     openMenu: "메뉴 열기",
     closeMenu: "메뉴 닫기",
     toggleTheme: "테마 전환",
-    searchPlaceholder: "글 검색...",
-    noResults: "검색 결과가 없습니다",
     goToPreviousPage: "이전 페이지로 이동",
     goToNextPage: "다음 페이지로 이동",
   },

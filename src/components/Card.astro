@@ -10,7 +10,7 @@ type Props = {
 
 const { variant: Heading = "h2", id, data, filePath } = Astro.props;
 
-const { title, description, tags, ...props } = data;
+const { title, description, tags, pubDatetime, modDatetime, timezone } = data;
 ---
 
 <li
@@ -31,7 +31,12 @@ const { title, description, tags, ...props } = data;
       {title}
     </Heading>
   </a>
-  <Datetime {...props} class="col-start-2 row-start-1 justify-self-end pt-1" />
+  <Datetime
+    {pubDatetime}
+    {modDatetime}
+    {timezone}
+    class="col-start-2 row-start-1 justify-self-end pt-1"
+  />
   <p class="text-muted-foreground col-span-2 leading-relaxed sm:col-span-1">
     {description}
   </p>

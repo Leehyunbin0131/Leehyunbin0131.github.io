@@ -20,10 +20,6 @@ import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import { remarkMermaid } from "./src/utils/remarkMermaid";
 import { a1InkTheme } from "./src/utils/shikiTheme";
-import {
-  inlineTocDeprecation,
-  rehypeInlineToc,
-} from "./src/utils/rehypeInlineToc";
 import config from "./astro-paper.config";
 
 export default defineConfig({
@@ -34,7 +30,6 @@ export default defineConfig({
       filter: page =>
         config.features?.showArchives !== false || !/\/archives\/?$/.test(page),
     }),
-    inlineTocDeprecation(),
   ],
   i18n: {
     locales: ["ko"],
@@ -44,14 +39,10 @@ export default defineConfig({
     },
   },
   markdown: {
-    // Deprecated: the theme no longer uses remark-toc or remark-collapse. They
-    // stay in package.json so a customised config importing them still builds,
-    // and are removed in v8.
     processor: unified({
       remarkPlugins: [remarkMath, remarkMermaid],
       rehypePlugins: [
         rehypeHeadingIds,
-        rehypeInlineToc,
         rehypeCallouts,
         rehypeTableWrapper,
         rehypeKatex,

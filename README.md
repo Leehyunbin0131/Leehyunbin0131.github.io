@@ -13,10 +13,14 @@ Personal tech blog of Hyunbin Lee, built on the [AstroPaper](https://github.com/
 
 ## Development
 
+Requires Node.js `>=22.23.4` and `pnpm` (`11.3.0`).
+
 ```bash
 pnpm install
-pnpm dev      # http://localhost:4321
-pnpm build    # astro check + astro build + pagefind
+pnpm dev        # http://localhost:4321
+pnpm test       # unit & markdown pipeline tests (Vitest)
+pnpm build      # astro check + astro build + pagefind
+pnpm test:dist  # built site contract tests against dist/
 ```
 
 Posts live in `src/content/posts/`, site settings in `astro-paper.config.ts`.

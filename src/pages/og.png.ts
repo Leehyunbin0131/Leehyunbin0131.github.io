@@ -1,158 +1,74 @@
 import type { APIRoute } from "astro";
-import satori from "satori";
-import sharp from "sharp";
-import { loadOgFonts, OG_FONT_FAMILY } from "@/utils/loadOgFonts";
+import { renderOgPng } from "@/utils/og/renderOgPng";
 import config from "@/config";
 
-export const GET: APIRoute = async context => {
-  const fonts = await loadOgFonts(context.url);
-
-  const svg = await satori(
-    {
-      key: null,
-      type: "div",
-      props: {
-        style: {
-          background: "#faf8f5",
-          color: "#29231e",
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: OG_FONT_FAMILY,
-        },
-        children: [
-          {
-            type: "div",
-            props: {
-              style: {
-                position: "absolute",
-                top: "-1px",
-                right: "-1px",
-                boxSizing: "border-box",
-                border: "4px solid #29231e",
-                background: "#f2ede6",
-                opacity: "0.9",
-                borderRadius: "4px",
-                display: "flex",
-                justifyContent: "center",
-                margin: "2.5rem",
-                width: "88%",
-                height: "80%",
-              },
-            },
+export const GET: APIRoute = context =>
+  renderOgPng(
+    [
+      {
+        type: "div",
+        props: {
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "90%",
+            maxHeight: "90%",
+            overflow: "hidden",
+            textAlign: "center",
           },
-          {
-            type: "div",
-            props: {
-              style: {
-                position: "relative",
-                boxSizing: "border-box",
-                border: "4px solid #29231e",
-                background: "#faf8f5",
-                borderRadius: "4px",
-                display: "flex",
-                justifyContent: "center",
-                margin: "2rem",
-                width: "88%",
-                height: "80%",
-              },
-              children: {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    margin: "20px",
-                    width: "90%",
-                    height: "90%",
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          flexDirection: "column",
-                          justifyContent: "center",
-                          alignItems: "center",
-                          height: "90%",
-                          maxHeight: "90%",
-                          overflow: "hidden",
-                          textAlign: "center",
-                        },
-                        children: [
-                          {
-                            type: "p",
-                            props: {
-                              style: {
-                                fontSize: 72,
-                                fontWeight: "bold",
-                                margin: "0 0 31px",
-                                width: "100%",
-                              },
-                              children: config.site.title,
-                            },
-                          },
-                          {
-                            type: "p",
-                            props: {
-                              style: {
-                                fontSize: 28,
-                                margin: 0,
-                                width: "100%",
-                                color: "#655c53",
-                              },
-                              children: config.site.description,
-                            },
-                          },
-                        ],
-                      },
-                    },
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          justifyContent: "flex-end",
-                          width: "100%",
-                          marginBottom: "8px",
-                          fontSize: 28,
-                        },
-                        children: {
-                          type: "span",
-                          props: {
-                            style: {
-                              overflow: "hidden",
-                              fontWeight: "bold",
-                              color: "#9b450a",
-                            },
-                            children: new URL(config.site.url).hostname,
-                          },
-                        },
-                      },
-                    },
-                  ],
+          children: [
+            {
+              type: "p",
+              props: {
+                style: {
+                  fontSize: 72,
+                  fontWeight: "bold",
+                  margin: "0 0 31px",
+                  width: "100%",
                 },
+                children: config.site.title,
               },
             },
-          },
-        ],
+            {
+              type: "p",
+              props: {
+                style: {
+                  fontSize: 28,
+                  margin: 0,
+                  width: "100%",
+                  color: "#655c53",
+                },
+                children: config.site.description,
+              },
+            },
+          ],
+        },
       },
-    },
-    {
-      width: 1200,
-      height: 630,
-      embedFont: true,
-      fonts,
-    }
+      {
+        type: "div",
+        props: {
+          style: {
+            display: "flex",
+            justifyContent: "flex-end",
+            width: "100%",
+            marginBottom: "8px",
+            fontSize: 28,
+          },
+          children: {
+            type: "span",
+            props: {
+              style: {
+                overflow: "hidden",
+                fontWeight: "bold",
+                color: "#9b450a",
+              },
+              children: new URL(config.site.url).hostname,
+            },
+          },
+        },
+      },
+    ],
+    context.url
   );
-
-  const pngBuffer = await sharp(Buffer.from(svg)).png().toBuffer();
-
-  return new Response(new Uint8Array(pngBuffer), {
-    headers: { "Content-Type": "image/png" },
-  });
-};

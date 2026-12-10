@@ -10,6 +10,7 @@ import Socials from "@/components/Socials.astro";
 import Card from "@/components/Card.astro";
 import LinkButton from "@/components/LinkButton.astro";
 import { getSortedPosts } from "@/utils/getSortedPosts";
+import { getAssetPath } from "@/utils/withBase";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 
@@ -54,7 +55,7 @@ const homePath = getRelativeLocaleUrl(locale, "");
           {socials.length > 0 && <Socials />}
           <a
             target="_blank"
-            href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+            href={getAssetPath("rss.xml")}
             class="hover:text-accent inline-flex p-2 sm:p-1"
             aria-label="RSS Feed"
             title="RSS Feed"

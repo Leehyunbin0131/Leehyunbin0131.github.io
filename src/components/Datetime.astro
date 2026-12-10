@@ -1,13 +1,6 @@
 ---
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import timezone from "dayjs/plugin/timezone";
-import config from "@/config";
 import { useTranslations } from "@/i18n";
-import { resolveTimezone } from "@/utils/resolveTimezone";
-
-dayjs.extend(utc);
-dayjs.extend(timezone);
+import { postDay } from "@/utils/postDate";
 
 type Props = {
   class?: string;
@@ -29,9 +22,7 @@ const t = useTranslations(Astro.currentLocale);
 
 const isModified = modDatetime && modDatetime > pubDatetime;
 
-const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
-  resolveTimezone(postTimezone ?? config.site.timezone)
-);
+const datetime = postDay(isModified ? modDatetime : pubDatetime, postTimezone);
 
 const date = datetime.format("YYYY.MM.DD");
 ---

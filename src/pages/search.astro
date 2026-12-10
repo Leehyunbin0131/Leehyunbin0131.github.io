@@ -14,7 +14,7 @@ const locale = Astro.currentLocale ?? config.site.lang;
 
 // Redirect to 404 page if `search` feature is not enabled
 const notFoundUrl = getRelativeLocaleUrl(locale, "404");
-if (config.features.search !== "pagefind" && notFoundUrl) {
+if (config.features.search !== "pagefind") {
   return Astro.rewrite(notFoundUrl);
 }
 
