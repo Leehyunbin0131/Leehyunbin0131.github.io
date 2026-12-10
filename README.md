@@ -1,0 +1,26 @@
+# Hyunbin's Tech Blog
+
+[https://leehyunbin0131.github.io/](https://leehyunbin0131.github.io/)
+
+Personal tech blog of Hyunbin Lee, built on the [AstroPaper](https://github.com/satnaing/astro-paper) theme.
+
+## Features
+
+- Math with KaTeX (`$inline$` and `$$block$$`)
+- Mermaid diagrams in ` ```mermaid ` code blocks (rendered client-side)
+- Giscus comments backed by GitHub Discussions
+- Automatic deployment to GitHub Pages on push to `main`
+
+## Development
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # astro check + astro build + pagefind
+```
+
+Posts live in `src/content/posts/`, site settings in `astro-paper.config.ts`.
+
+## License
+
+Theme: MIT © Sat Naing (see `LICENSE`).

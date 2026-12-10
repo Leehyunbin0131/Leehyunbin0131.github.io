@@ -1,0 +1,43 @@
+---
+// Rendered in <head> on every page, after the theme's own tags. Add
+// your own tags here: analytics, site verification, extra <meta> or
+// <link>, stylesheets. This file is yours: AstroPaper never changes it
+// after release.
+import "katex/dist/katex.min.css";
+
+type Props = {
+  title: string;
+  description: string;
+};
+---
+
+<style is:global>
+  .app-prose .katex-display {
+    color: var(--foreground);
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-block: 0.25rem;
+  }
+
+  .app-prose div.mermaid {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    margin-block: 1.5rem;
+    background: transparent;
+    border: 0;
+    color: var(--foreground);
+  }
+
+  .app-prose div.mermaid:not([data-processed]),
+  .app-prose div.mermaid[data-error="true"] {
+    display: block;
+    white-space: pre;
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875rem;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+  }
+</style>

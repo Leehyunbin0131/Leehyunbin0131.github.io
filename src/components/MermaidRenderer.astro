@@ -1,0 +1,83 @@
+---
+// Renders `<div class="mermaid">` blocks (produced by src/utils/remarkMermaid.js)
+// in the browser. Mermaid is loaded lazily, only on pages that contain a
+// diagram, and diagrams are re-rendered when the light/dark theme changes.
+---
+
+<script>
+  type Mermaid = typeof import("mermaid").default;
+
+  let mermaidPromise: Promise<Mermaid> | undefined;
+  let renderQueue: Promise<void> = Promise.resolve();
+  let renderedTheme: "dark" | "default" | undefined;
+  let renderCount = 0;
+
+  function loadMermaid(): Promise<Mermaid> {
+    mermaidPromise ??= import("mermaid")
+      .then(m => m.default)
+      .catch(err => {
+        mermaidPromise = undefined;
+        throw err;
+      });
+    return mermaidPromise;
+  }
+
+  function currentTheme(): "dark" | "default" {
+    return document.documentElement.dataset.theme === "dark"
+      ? "dark"
+      : "default";
+  }
+
+  async function renderDiagrams(): Promise<void> {
+    const blocks = document.querySelectorAll<HTMLElement>("div.mermaid");
+    if (blocks.length === 0) return;
+
+    let mermaid: Mermaid;
+    try {
+      mermaid = await loadMermaid();
+    } catch {
+      // Keep server-rendered diagram source visible if the chunk fails to load.
+      return;
+    }
+
+    renderedTheme = currentTheme();
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      suppressErrorRendering: true,
+      theme: renderedTheme,
+    });
+
+    for (const block of blocks) {
+      // Keep the original source so the diagram can be redrawn on theme change.
+      block.dataset.source ??= block.textContent ?? "";
+      const id = `mermaid-diagram-${++renderCount}`;
+      try {
+        const { svg } = await mermaid.render(id, block.dataset.source);
+        block.innerHTML = svg;
+        delete block.dataset.error;
+      } catch {
+        // Invalid diagram: show the source as plain text instead.
+        block.textContent = block.dataset.source;
+        block.dataset.error = "true";
+      }
+      block.dataset.processed = "true";
+    }
+  }
+
+  // Serialize renders so a theme change never races a page-load render.
+  function scheduleRender(): void {
+    renderQueue = renderQueue.then(renderDiagrams, renderDiagrams);
+  }
+
+  document.addEventListener("astro:page-load", scheduleRender);
+
+  // AstroPaper sets `data-theme` on <html> after every navigation and on
+  // toggle; redraw only when the theme actually changed.
+  new MutationObserver(() => {
+    if (currentTheme() !== renderedTheme) scheduleRender();
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+</script>

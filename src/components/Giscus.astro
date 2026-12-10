@@ -1,0 +1,95 @@
+---
+// GitHub Discussions-backed comments (https://giscus.app). The iframe theme
+// follows AstroPaper's light/dark toggle and reloads cleanly across
+// View Transitions.
+const GISCUS = {
+  repo: "Leehyunbin0131/Leehyunbin0131.github.io",
+  repoId: "R_kgDOWN4Zig",
+  category: "Announcements",
+  categoryId: "DIC_kwDOWN4Zis4DNHXr",
+  mapping: "pathname",
+  strict: "0",
+  reactionsEnabled: "1",
+  emitMetadata: "0",
+  inputPosition: "bottom",
+  lang: "ko",
+  loading: "lazy",
+};
+---
+
+<section class="giscus-section mt-8" aria-label="댓글">
+  <div
+    class="giscus-container"
+    data-repo={GISCUS.repo}
+    data-repo-id={GISCUS.repoId}
+    data-category={GISCUS.category}
+    data-category-id={GISCUS.categoryId}
+    data-mapping={GISCUS.mapping}
+    data-strict={GISCUS.strict}
+    data-reactions-enabled={GISCUS.reactionsEnabled}
+    data-emit-metadata={GISCUS.emitMetadata}
+    data-input-position={GISCUS.inputPosition}
+    data-lang={GISCUS.lang}
+    data-loading={GISCUS.loading}
+  >
+  </div>
+</section>
+
+<script>
+  const LIGHT_THEME = "light";
+  const DARK_THEME = "dark";
+  const GISCUS_ORIGIN = "https://giscus.app";
+
+  function giscusTheme(): string {
+    return document.documentElement.dataset.theme === "dark"
+      ? DARK_THEME
+      : LIGHT_THEME;
+  }
+
+  let syncedInitialTheme = false;
+
+  function mountGiscus(): void {
+    const container = document.querySelector<HTMLElement>(".giscus-container");
+    if (!container || container.dataset.mounted) return;
+    container.dataset.mounted = "true";
+    syncedInitialTheme = false;
+
+    const script = document.createElement("script");
+    script.src = `${GISCUS_ORIGIN}/client.js`;
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    for (const [key, value] of Object.entries(container.dataset)) {
+      if (key === "mounted" || value === undefined) continue;
+      script.dataset[key] = value;
+    }
+    script.dataset.theme = giscusTheme();
+    container.appendChild(script);
+  }
+
+  function syncGiscusTheme(): void {
+    const iframe = document.querySelector<HTMLIFrameElement>(
+      "iframe.giscus-frame"
+    );
+    iframe?.contentWindow?.postMessage(
+      { giscus: { setConfig: { theme: giscusTheme() } } },
+      GISCUS_ORIGIN
+    );
+  }
+
+  // If the user toggled the theme while giscus client.js was still loading,
+  // resync as soon as the iframe announces itself.
+  window.addEventListener("message", event => {
+    if (event.origin !== GISCUS_ORIGIN || !event.data?.giscus) return;
+    if (!syncedInitialTheme) {
+      syncedInitialTheme = true;
+      syncGiscusTheme();
+    }
+  });
+
+  document.addEventListener("astro:page-load", mountGiscus);
+
+  new MutationObserver(syncGiscusTheme).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+</script>
