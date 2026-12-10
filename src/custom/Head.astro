@@ -12,11 +12,17 @@ type Props = {
 ---
 
 <style is:global>
+  .app-prose .katex {
+    letter-spacing: normal;
+  }
+
   .app-prose .katex-display {
     color: var(--foreground);
     overflow-x: auto;
     overflow-y: hidden;
-    padding-block: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
   }
 
   .app-prose div.mermaid {
@@ -27,14 +33,15 @@ type Props = {
     background: transparent;
     border: 0;
     color: var(--foreground);
+    letter-spacing: normal;
+    font-family: var(--font-code);
   }
 
   .app-prose div.mermaid:not([data-processed]),
   .app-prose div.mermaid[data-error="true"] {
     display: block;
     white-space: pre;
-    font-family:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-code);
     font-size: 0.875rem;
     padding: 1rem;
     border-radius: 0.5rem;

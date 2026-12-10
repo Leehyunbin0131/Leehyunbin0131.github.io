@@ -1,9 +1,8 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
-import { fontData, experimental_getFontFileURL } from "astro:assets";
 import satori from "satori";
 import sharp from "sharp";
-import { getFontPathByWeight } from "@/utils/getFontPathByWeight";
+import { loadOgFonts, OG_FONT_FAMILY } from "@/utils/loadOgFonts";
 import { getPostSlug } from "@/utils/getPostPaths";
 import { postFilter } from "@/utils/postFilter";
 import config from "@/config";
@@ -28,22 +27,7 @@ export const GET: APIRoute = async ({ props, url }) => {
     return new Response(null, { status: 404, statusText: "Not found" });
   }
 
-  const fonts = fontData["--font-google-sans-code"];
-  const regularFontPath = getFontPathByWeight(fonts, 400);
-  const boldFontPath = getFontPathByWeight(fonts, 700);
-
-  if (regularFontPath === undefined || boldFontPath === undefined) {
-    throw new Error("Cannot find the font path.");
-  }
-
-  const [regularData, boldData] = await Promise.all([
-    fetch(experimental_getFontFileURL(regularFontPath, url)).then(res =>
-      res.arrayBuffer()
-    ),
-    fetch(experimental_getFontFileURL(boldFontPath, url)).then(res =>
-      res.arrayBuffer()
-    ),
-  ]);
+  const fonts = await loadOgFonts(url);
 
   const svg = await satori(
     {
@@ -51,12 +35,14 @@ export const GET: APIRoute = async ({ props, url }) => {
       type: "div",
       props: {
         style: {
-          background: "#fefbfb",
+          background: "#faf8f5",
+          color: "#29231e",
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          fontFamily: OG_FONT_FAMILY,
         },
         children: [
           {
@@ -67,8 +53,8 @@ export const GET: APIRoute = async ({ props, url }) => {
                 top: "-1px",
                 right: "-1px",
                 boxSizing: "border-box",
-                border: "4px solid #000",
-                background: "#ecebeb",
+                border: "4px solid #29231e",
+                background: "#f2ede6",
                 opacity: "0.9",
                 borderRadius: "4px",
                 display: "flex",
@@ -85,8 +71,8 @@ export const GET: APIRoute = async ({ props, url }) => {
               style: {
                 position: "relative",
                 boxSizing: "border-box",
-                border: "4px solid #000",
-                background: "#fefbfb",
+                border: "4px solid #29231e",
+                background: "#faf8f5",
                 borderRadius: "4px",
                 display: "flex",
                 justifyContent: "center",
@@ -114,6 +100,8 @@ export const GET: APIRoute = async ({ props, url }) => {
                           fontWeight: "bold",
                           margin: "17px 0 0",
                           maxHeight: "80%",
+                          letterSpacing: "-0.02em",
+                          overflowWrap: "break-word",
                           overflow: "hidden",
                         },
                         children: props.data.title,
@@ -151,7 +139,11 @@ export const GET: APIRoute = async ({ props, url }) => {
                           {
                             type: "span",
                             props: {
-                              style: { overflow: "hidden", fontWeight: "bold" },
+                              style: {
+                                overflow: "hidden",
+                                fontWeight: "bold",
+                                color: "#9b450a",
+                              },
                               children: config.site.title,
                             },
                           },
@@ -170,20 +162,7 @@ export const GET: APIRoute = async ({ props, url }) => {
       width: 1200,
       height: 630,
       embedFont: true,
-      fonts: [
-        {
-          name: "Google Sans Code",
-          data: regularData,
-          weight: 400,
-          style: "normal",
-        },
-        {
-          name: "Google Sans Code",
-          data: boldData,
-          weight: 700,
-          style: "normal",
-        },
-      ],
+      fonts,
     }
   );
 

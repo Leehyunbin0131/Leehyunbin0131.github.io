@@ -7,28 +7,46 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app: var(--font-body);
+  --font-mono: var(--font-code);
 }
 
-/* Light theme values */
+@theme {
+  --tracking-display: -0.03em;
+  --tracking-hero: -0.035em;
+  --tracking-body: -0.01em;
+  --leading-body: 1.72;
+}
+
+:root {
+  --font-body:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
+    sans-serif;
+  --font-code:
+    var(--font-jetbrains-mono), "Pretendard Variable", Pretendard, ui-monospace,
+    monospace;
+}
+
+/* Light theme values (hex only: Mermaid reads these at runtime) */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
+  --background: #faf8f5;
+  --foreground: #29231e;
+  --accent: #9b450a;
   --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --muted: #f2ede6;
+  --muted-foreground: #655c53;
+  --border: #ddd5ca;
 }
 
 /* Dark theme values */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --background: #171614;
+  --foreground: #f5ebdc;
+  --accent: #f2ad60;
+  --accent-foreground: #171614;
+  --muted: #25221d;
+  --muted-foreground: #b8a99a;
+  --border: #3e362d;
 }

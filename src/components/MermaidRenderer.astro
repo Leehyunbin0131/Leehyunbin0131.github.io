@@ -9,7 +9,7 @@
 
   let mermaidPromise: Promise<Mermaid> | undefined;
   let renderQueue: Promise<void> = Promise.resolve();
-  let renderedTheme: "dark" | "default" | undefined;
+  let renderedTheme: "dark" | "light" | undefined;
   let renderCount = 0;
 
   function loadMermaid(): Promise<Mermaid> {
@@ -22,10 +22,60 @@
     return mermaidPromise;
   }
 
-  function currentTheme(): "dark" | "default" {
-    return document.documentElement.dataset.theme === "dark"
-      ? "dark"
-      : "default";
+  function currentTheme(): "dark" | "light" {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+
+  // Mermaid's "base" theme derives its palette from these variables. The
+  // site tokens are plain hex values, so they can be passed through as-is.
+  function themeVariables(): Record<string, string | boolean> {
+    const css = getComputedStyle(document.documentElement);
+    const token = (name: string) => css.getPropertyValue(name).trim();
+    const background = token("--background");
+    const foreground = token("--foreground");
+    const muted = token("--muted");
+    const mutedForeground = token("--muted-foreground");
+    const accent = token("--accent");
+    const border = token("--border");
+
+    return {
+      darkMode: currentTheme() === "dark",
+      fontFamily: token("--font-body"),
+      background,
+      primaryColor: muted,
+      primaryTextColor: foreground,
+      primaryBorderColor: border,
+      secondaryColor: background,
+      secondaryTextColor: foreground,
+      secondaryBorderColor: border,
+      tertiaryColor: background,
+      tertiaryTextColor: foreground,
+      tertiaryBorderColor: border,
+      mainBkg: muted,
+      nodeBorder: accent,
+      nodeTextColor: foreground,
+      lineColor: mutedForeground,
+      textColor: foreground,
+      titleColor: foreground,
+      edgeLabelBackground: background,
+      clusterBkg: background,
+      clusterBorder: border,
+      noteBkgColor: muted,
+      noteTextColor: foreground,
+      noteBorderColor: accent,
+      actorBkg: muted,
+      actorBorder: accent,
+      actorTextColor: foreground,
+      actorLineColor: mutedForeground,
+      signalColor: foreground,
+      signalTextColor: foreground,
+      labelBoxBkgColor: muted,
+      labelBoxBorderColor: border,
+      labelTextColor: foreground,
+      loopTextColor: foreground,
+      activationBkgColor: muted,
+      activationBorderColor: accent,
+    };
   }
 
   async function renderDiagrams(): Promise<void> {
@@ -45,7 +95,8 @@
       startOnLoad: false,
       securityLevel: "strict",
       suppressErrorRendering: true,
-      theme: renderedTheme,
+      theme: "base",
+      themeVariables: themeVariables(),
     });
 
     for (const block of blocks) {

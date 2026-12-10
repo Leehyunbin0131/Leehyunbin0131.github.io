@@ -19,6 +19,7 @@ import {
 import { transformerFileName } from "./src/utils/transformers/fileName";
 import { rehypeTableWrapper } from "./src/utils/rehypeTableWrapper";
 import { remarkMermaid } from "./src/utils/remarkMermaid";
+import { a1InkTheme } from "./src/utils/shikiTheme";
 import {
   inlineTocDeprecation,
   rehypeInlineToc,
@@ -57,7 +58,7 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: a1InkTheme, dark: a1InkTheme },
       defaultColor: false,
       wrap: false,
       transformers: [
@@ -73,13 +74,23 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: "Google Sans Code",
-      cssVariable: "--font-google-sans-code",
+      name: "JetBrains Mono",
+      cssVariable: "--font-jetbrains-mono",
       provider: fontProviders.google(),
       fallbacks: ["monospace"],
-      weights: [300, 400, 500, 600, 700],
-      styles: ["normal", "italic"],
-      formats: ["woff", "ttf"],
+      weights: [400, 500, 700],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+    },
+    {
+      // Build-time only: satori needs a Hangul-capable TTF for OG images.
+      // Never render <Font cssVariable="--font-pretendard-og" /> in HTML.
+      name: "Pretendard",
+      cssVariable: "--font-pretendard-og",
+      provider: fontProviders.fontsource(),
+      weights: [400, 700],
+      styles: ["normal"],
+      formats: ["ttf"],
     },
   ],
   env: {

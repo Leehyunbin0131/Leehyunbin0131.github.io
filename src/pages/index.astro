@@ -33,54 +33,50 @@ const homePath = getRelativeLocaleUrl(locale, "");
     data-home-path={homePath}
     class="app-layout my-1"
   >
-    <section id="hero" class="border-border border-b pt-8 pb-6">
-      <h1 class="my-4 inline-block text-4xl font-bold sm:my-8 sm:text-5xl">
-        안녕하세요 👋
-      </h1>{" "}
-      <a
-        target="_blank"
-        href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
-        class="inline-block"
-        aria-label="RSS Feed"
-        title="RSS Feed"
+    <section id="hero" class="pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <h1
+        class="tracking-hero text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.1] font-[650] text-balance break-keep"
       >
-        <IconRss
-          width={20}
-          height={20}
-          class="stroke-accent scale-125 stroke-3 rtl:-rotate-90"
-        />
-        <span class="sr-only">RSS Feed</span>
-      </a>
-
-      <p>
-        Hyunbin Lee의 기술 블로그입니다. 개발하면서 배운 것과 고민한 내용을
-        기록합니다.
+        {config.site.title}
+      </h1>
+      <p class="text-muted-foreground mt-3 text-lg">
+        {config.site.description}
       </p>
-      {
-        socials.length > 0 && (
-          <div class="mt-4 flex max-sm:flex-col sm:items-center">
-            <div class="me-2 mb-1 whitespace-nowrap sm:mb-0">
-              {t.home.socialLinks}:
-            </div>
-            <Socials />
-          </div>
-        )
-      }
+      <div
+        class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3"
+      >
+        <p
+          class="before:border-accent flex items-center gap-3 text-sm font-medium before:w-5 before:border-t before:content-['']"
+        >
+          Hyunbin Lee · 이현빈
+        </p>
+        <div class="text-muted-foreground flex items-center gap-1">
+          {socials.length > 0 && <Socials />}
+          <a
+            target="_blank"
+            href={`${import.meta.env.BASE_URL.replace(/\/?$/, "/")}rss.xml`}
+            class="hover:text-accent inline-flex p-2 sm:p-1"
+            aria-label="RSS Feed"
+            title="RSS Feed"
+          >
+            <IconRss
+              width={20}
+              height={20}
+              class="size-6 stroke-current stroke-2 rtl:-rotate-90"
+            />
+            <span class="sr-only">RSS Feed</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     {
       featuredPosts.length > 0 && (
-        <section
-          id="featured"
-          class:list={[
-            "pt-12 pb-6",
-            { "border-border border-b": recentPosts.length > 0 },
-          ]}
-        >
-          <h2 class="text-2xl font-semibold tracking-wide">
+        <section id="featured" class="pb-10">
+          <h2 class="tracking-display mb-2 text-xl font-bold">
             {t.home.featured}
           </h2>
-          <ul>
+          <ul class="border-border border-b">
             {featuredPosts.map(data => (
               <Card variant="h3" {...data} />
             ))}
@@ -91,11 +87,11 @@ const homePath = getRelativeLocaleUrl(locale, "");
 
     {
       recentPosts.length > 0 && (
-        <section id="recent-posts" class="pt-12 pb-6">
-          <h2 class="text-2xl font-semibold tracking-wide">
+        <section id="recent-posts" class="pb-6">
+          <h2 class="tracking-display mb-2 text-xl font-bold">
             {t.home.recentPosts}
           </h2>
-          <ul>
+          <ul class="border-border border-b">
             {recentPosts.slice(0, postsConfig.perIndex).map(data => (
               <Card variant="h3" {...data} />
             ))}
@@ -104,10 +100,13 @@ const homePath = getRelativeLocaleUrl(locale, "");
       )
     }
 
-    <div class="my-8 text-center">
-      <LinkButton href={getRelativeLocaleUrl(locale, "posts")}>
+    <div class="my-8 text-end">
+      <LinkButton
+        href={getRelativeLocaleUrl(locale, "posts")}
+        class="text-muted-foreground hover:text-accent text-sm"
+      >
         {t.home.allPosts}
-        <IconArrowRight class="inline-block rtl:-rotate-180" />
+        <IconArrowRight class="inline-block size-4 rtl:-rotate-180" />
       </LinkButton>
     </div>
   </main>
