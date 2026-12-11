@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://leehyunbin0131.github.io/",
     title: "무엇을, 왜",
-    description: "도메인 지식으로 에이전트를 설계하고 통제하는 개발 기록",
+    description: "AI 에이전트와 소프트웨어 개발 기록",
     author: "Hyunbin Lee",
     profile: "https://github.com/Leehyunbin0131",
     ogImage: "default-og.jpg",

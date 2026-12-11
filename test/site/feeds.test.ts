@@ -17,7 +17,7 @@ describe("rss.xml", () => {
   it("describes the site in the channel", () => {
     expect(xmlTexts(channel, "title")).toEqual(["무엇을, 왜"]);
     expect(xmlTexts(channel, "description")).toEqual([
-      "도메인 지식으로 에이전트를 설계하고 통제하는 개발 기록",
+      "AI 에이전트와 소프트웨어 개발 기록",
     ]);
     expect(xmlTexts(channel, "link")).toEqual([`${SITE}/`]);
   });
