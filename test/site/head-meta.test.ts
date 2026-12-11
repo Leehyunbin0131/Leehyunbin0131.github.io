@@ -11,7 +11,7 @@ import {
 } from "../support/dist";
 import { one } from "../support/html";
 
-const SITE_TITLE = "Hyunbin's Tech Blog";
+const SITE_TITLE = "무엇을, 왜";
 const canonicalOf = (page: string) =>
   one(readHtml(page), 'link[rel="canonical"]').getAttribute("href");
 

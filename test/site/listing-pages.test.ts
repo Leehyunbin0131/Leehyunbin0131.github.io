@@ -53,11 +53,33 @@ describe("post links on listing pages", () => {
 });
 
 describe("home page", () => {
-  const main = one(readHtml("index.html"), "main");
+  const root = readHtml("index.html");
+  const main = one(root, "main");
   const featured = main.querySelector("section#featured");
   const recent = main.querySelector("section#recent-posts");
   const featuredLinks = featured ? postLinks(featured) : [];
   const recentLinks = recent ? postLinks(recent) : [];
+
+  it("loads the editorial display font and applies it to the brand and hero", () => {
+    const stylesheets = root
+      .querySelectorAll('link[rel="stylesheet"]')
+      .map(l => l.getAttribute("href") ?? "");
+    expect(
+      stylesheets.some(
+        href => href.includes("Fraunces") && href.includes("Hahmlet")
+      )
+    ).toBe(true);
+
+    const brandLink = one(root, 'header a[href="/"]');
+    expect(brandLink.classList.contains("font-display")).toBe(true);
+    expect(brandLink.text).toContain("무엇을, 왜");
+
+    const hero = one(main, "section#hero");
+    const heroHeading = one(hero, "h1");
+    expect(heroHeading.classList.contains("font-display")).toBe(true);
+    expect(heroHeading.text.trim()).toBe("무엇을, 왜");
+    expect(hero.text).toContain("No-one knows exactly what they want.");
+  });
 
   it("lists at least one post", () => {
     expect(featuredLinks.length + recentLinks.length).toBeGreaterThan(0);

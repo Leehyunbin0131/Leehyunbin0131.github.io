@@ -36,11 +36,16 @@ const homePath = getRelativeLocaleUrl(locale, "");
   >
     <section id="hero" class="pt-14 pb-12 sm:pt-20 sm:pb-16">
       <h1
-        class="tracking-hero text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.1] font-[650] text-balance break-keep"
+        class="font-display tracking-hero text-[clamp(2.25rem,7vw,3.5rem)] leading-[1.1] font-bold text-balance break-keep"
       >
         {config.site.title}
       </h1>
-      <p class="text-muted-foreground mt-3 text-lg">
+      <p
+        class="font-display text-accent mt-3 text-[0.9375rem] font-medium italic"
+      >
+        “No-one knows exactly what they want.”
+      </p>
+      <p class="text-muted-foreground mt-2 text-lg">
         {config.site.description}
       </p>
       <div
