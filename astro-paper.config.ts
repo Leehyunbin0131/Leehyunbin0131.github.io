@@ -3,8 +3,8 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://leehyunbin0131.github.io/",
-    title: "Hyunbin's Tech Blog",
-    description: "Hyunbin Lee의 개발 기록과 기술 노트",
+    title: "무엇을, 왜",
+    description: "도메인 지식으로 에이전트를 설계하고 통제하는 개발 기록",
     author: "Hyunbin Lee",
     profile: "https://github.com/Leehyunbin0131",
     ogImage: "default-og.jpg",

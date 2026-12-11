@@ -15,9 +15,9 @@ describe("rss.xml", () => {
   const items = xmlTexts(xml, "item");
 
   it("describes the site in the channel", () => {
-    expect(xmlTexts(channel, "title")).toEqual(["Hyunbin&apos;s Tech Blog"]);
+    expect(xmlTexts(channel, "title")).toEqual(["무엇을, 왜"]);
     expect(xmlTexts(channel, "description")).toEqual([
-      "Hyunbin Lee의 개발 기록과 기술 노트",
+      "도메인 지식으로 에이전트를 설계하고 통제하는 개발 기록",
     ]);
     expect(xmlTexts(channel, "link")).toEqual([`${SITE}/`]);
   });

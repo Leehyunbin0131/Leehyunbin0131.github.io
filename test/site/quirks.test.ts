@@ -29,7 +29,7 @@ describe("known quirks", () => {
       const root = readHtml(page);
       const [ld] = jsonLd(root).filter(d => d["@type"] === "BlogPosting");
       const title = one(root, "main h1").text.trim();
-      expect(ld.headline, page).toBe(`${title} | Hyunbin's Tech Blog`);
+      expect(ld.headline, page).toBe(`${title} | 무엇을, 왜`);
     }
   });
 

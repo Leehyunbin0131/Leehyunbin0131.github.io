@@ -1,8 +1,10 @@
-# Hyunbin's Tech Blog
+# 무엇을, 왜
 
 [https://leehyunbin0131.github.io/](https://leehyunbin0131.github.io/)
 
-Personal tech blog of Hyunbin Lee, built on the [AstroPaper](https://github.com/satnaing/astro-paper) theme.
+> “No-one knows exactly what they want.”
+
+도메인 지식으로 에이전트를 설계하고 통제하는 개발 기록 — Hyunbin Lee의 기술 블로그, built on the [AstroPaper](https://github.com/satnaing/astro-paper) theme.
 
 ## Features
 

@@ -8,6 +8,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --font-app: var(--font-body);
+  --font-display: var(--font-title);
   --font-mono: var(--font-code);
 }
 
@@ -23,6 +24,8 @@
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     system-ui, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic",
     sans-serif;
+  --font-title:
+    "Fraunces", "Hahmlet", Georgia, "Pretendard Variable", Pretendard, serif;
   --font-code:
     var(--font-jetbrains-mono), "Pretendard Variable", Pretendard, ui-monospace,
     monospace;
