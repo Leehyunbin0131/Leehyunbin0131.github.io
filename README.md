@@ -4,7 +4,7 @@
 
 > “No-one knows exactly what they want.”
 
-도메인 지식으로 에이전트를 설계하고 통제하는 개발 기록 — Hyunbin Lee의 기술 블로그, built on the [AstroPaper](https://github.com/satnaing/astro-paper) theme.
+AI 에이전트와 소프트웨어 개발 기록 — Hyunbin Lee의 기술 블로그, built on the [AstroPaper](https://github.com/satnaing/astro-paper) theme.
 
 ## Features
 
